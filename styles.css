@@ -1,0 +1,1169 @@
+/* ==========================================================================
+   Base styles & Variables
+   ========================================================================== */
+:root {
+  /* Common variables */
+  --font-title: 'Outfit', 'Quicksand', -apple-system, sans-serif;
+  --font-body: 'Quicksand', -apple-system, sans-serif;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 8px;
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-bounce: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  
+  /* Stat colors */
+  --color-hunger: #e76f51;
+  --color-happiness: #f4a261;
+  --color-energy: #2a9d8f;
+  
+  /* Glassmorphism base */
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+}
+
+/* ==========================================================================
+   Room Themes (Applied to body)
+   ========================================================================== */
+body.theme-cozy {
+  background: linear-gradient(135deg, #1d1826 0%, #3a2232 50%, #4f2830 100%);
+  --room-bg: linear-gradient(to bottom, #d88c51, #f4a261, #f4e2bb);
+  --accent: #e76f51;
+  --accent-glow: rgba(231, 111, 81, 0.4);
+}
+
+body.theme-forest {
+  background: linear-gradient(135deg, #071918 0%, #0d2824 50%, #153c30 100%);
+  --room-bg: linear-gradient(to bottom, #0b2524, #123e35, #225f48);
+  --accent: #2a9d8f;
+  --accent-glow: rgba(42, 157, 143, 0.4);
+}
+
+body.theme-space {
+  background: linear-gradient(135deg, #02020a 0%, #080a21 50%, #151030 100%);
+  --room-bg: linear-gradient(to bottom, #050515, #0d0d29, #251b4f);
+  --accent: #00b4d8;
+  --accent-glow: rgba(0, 180, 216, 0.4);
+}
+
+body.theme-candy {
+  background: linear-gradient(135deg, #2e1a2c 0%, #46253c 50%, #522d41 100%);
+  --room-bg: linear-gradient(to bottom, #ffccd5, #ffb7b2, #ffdab9);
+  --accent: #ff85a1;
+  --accent-glow: rgba(255, 133, 161, 0.4);
+}
+
+/* Global resets */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  transition: background 0.8s ease;
+}
+
+/* App container */
+.app-container {
+  width: 95%;
+  max-width: 1200px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ==========================================================================
+   Header & Selectors
+   ========================================================================== */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 15px 24px;
+  backdrop-filter: blur(12px);
+  box-shadow: var(--glass-shadow);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  font-size: 2rem;
+  animation: pulse-slow 2s infinite ease-in-out;
+}
+
+.logo h1 {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: 0.5px;
+  background: linear-gradient(90deg, #fff, var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: var(--transition-smooth);
+}
+
+.pet-selector-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.selector-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.pet-selector {
+  display: flex;
+  gap: 8px;
+}
+
+.pet-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 8px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition-bounce);
+}
+
+.pet-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.pet-btn.active {
+  background: var(--accent);
+  border-color: transparent;
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.btn-emoji {
+  font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   Main Game Layout
+   ========================================================================== */
+.game-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sidebar Panels */
+.sidebar-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  backdrop-filter: blur(16px);
+  box-shadow: var(--glass-shadow);
+  transition: var(--transition-smooth);
+}
+
+.glass-card h3 {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  border-left: 4px solid var(--accent);
+  padding-left: 10px;
+  transition: border-color 0.4s ease;
+}
+
+/* Profile Card */
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.avatar-emoji {
+  font-size: 2.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.profile-details h2 {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.badge {
+  font-size: 0.75rem;
+  background: var(--accent);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.pet-status-text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+#pet-status-bubble {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Stats progress bars */
+.stat-group {
+  margin-bottom: 16px;
+}
+
+.stat-group:last-child {
+  margin-bottom: 0;
+}
+
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.stat-label {
+  color: var(--text-secondary);
+}
+
+.stat-value {
+  font-family: var(--font-title);
+}
+
+.progress-bar {
+  background: rgba(255, 255, 255, 0.1);
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 6px;
+  width: 0%;
+  transition: width 0.5s cubic-bezier(0.1, 0.8, 0.3, 1), background-color 0.4s ease;
+}
+
+.fill-hunger { background-color: var(--color-hunger); }
+.fill-happiness { background-color: var(--color-happiness); }
+.fill-energy { background-color: var(--color-energy); }
+
+/* Room Selection Buttons */
+.room-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.room-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition-bounce);
+}
+
+.room-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+.room-btn.active {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.room-icon {
+  font-size: 1.4rem;
+}
+
+/* ==========================================================================
+   Room Viewport Container & Screen
+   ========================================================================== */
+.room-viewport-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 480px;
+}
+
+.pet-room {
+  position: relative;
+  flex: 1;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--glass-border);
+  background: var(--room-bg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  transition: background 0.8s ease;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 50px;
+}
+
+/* Light/Dark Room overlays */
+.ambient-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(circle at 50% 30%, transparent 40%, rgba(0,0,0,0.15) 100%);
+  mix-blend-mode: multiply;
+}
+
+.sleep-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 10, 36, 0.85);
+  pointer-events: none;
+  z-index: 8;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+body.sleeping-mode .sleep-overlay {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Decorations Layers (Dynamic styles for themes)
+   ========================================================================== */
+.decorations-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.decor-item {
+  position: absolute;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  opacity: 0;
+}
+
+/* Cozy Theme Decor */
+body.theme-cozy .cozy-only { opacity: 1; }
+
+.fireplace {
+  bottom: 0;
+  left: 20px;
+  width: 90px;
+  height: 100px;
+  background: #6d597a;
+  border-radius: 8px 8px 0 0;
+  border-top: 6px solid #352f44;
+  box-shadow: inset 0 -30px #3a0ca3;
+}
+.fireplace::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 15px;
+  width: 60px;
+  height: 40px;
+  background: #240046;
+  border-radius: 20px 20px 0 0;
+}
+.fire-flame {
+  position: absolute;
+  bottom: 5px;
+  left: 33px;
+  width: 24px;
+  height: 30px;
+  background: #ff5400;
+  border-radius: 50% 50% 20% 20%;
+  animation: flicker 0.15s infinite alternate ease-in-out;
+  filter: blur(1px);
+}
+.window {
+  top: 30px;
+  right: 40px;
+  width: 100px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 6px solid #4a3e3d;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  overflow: hidden;
+}
+.window-view {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, #8ecae6, #ffb703);
+  position: relative;
+}
+.window-view::before {
+  content: '☀️';
+  font-size: 1.2rem;
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  animation: pulse-slow 6s infinite ease-in-out;
+}
+.plant {
+  bottom: 0;
+  right: 20px;
+  width: 40px;
+  height: 80px;
+}
+.plant::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 40px;
+  height: 30px;
+  background: #d4a373;
+  border-radius: 4px 4px 12px 12px;
+}
+.plant::after {
+  content: '🌿';
+  font-size: 2.8rem;
+  position: absolute;
+  bottom: 18px;
+  left: -4px;
+  animation: sway 4s infinite ease-in-out alternate;
+  transform-origin: bottom center;
+}
+
+/* Forest Theme Decor */
+body.theme-forest .forest-only { opacity: 1; }
+
+.glow-mushroom-left {
+  bottom: 0;
+  left: 40px;
+  width: 50px;
+  height: 50px;
+  background: radial-gradient(circle, #ff85a1 20%, transparent 60%);
+  filter: blur(8px);
+}
+.glow-mushroom-left::after {
+  content: '🍄';
+  font-size: 2.5rem;
+  position: absolute;
+  bottom: -2px;
+  left: 5px;
+  animation: pulse-slow 3s infinite ease-in-out;
+  filter: drop-shadow(0 0 8px #ff85a1);
+}
+.glow-mushroom-right {
+  bottom: 0;
+  right: 50px;
+  width: 50px;
+  height: 50px;
+  background: radial-gradient(circle, #72efdd 20%, transparent 60%);
+  filter: blur(8px);
+}
+.glow-mushroom-right::after {
+  content: '🍄';
+  font-size: 1.8rem;
+  position: absolute;
+  bottom: -2px;
+  left: 10px;
+  transform: scaleX(-1);
+  animation: pulse-slow 2.5s infinite ease-in-out;
+  filter: drop-shadow(0 0 8px #72efdd);
+}
+.hanging-lights {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50px;
+  background: radial-gradient(ellipse at top, rgba(42, 157, 143, 0.3) 0%, transparent 70%);
+}
+.hanging-lights::after {
+  content: '🍃 ✨ 🍃 🌟 🍃 ✨';
+  font-size: 1.2rem;
+  letter-spacing: 20px;
+  position: absolute;
+  top: 10px;
+  width: 100%;
+  text-align: center;
+  opacity: 0.8;
+  animation: pulse-slow 4s infinite ease-in-out;
+}
+.fireflies {
+  position: absolute;
+  inset: 0;
+}
+.firefly {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #b5e2fa;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #72efdd, 0 0 20px #72efdd;
+  animation: float-around 8s infinite linear;
+}
+.firefly:nth-child(1) { left: 10%; top: 40%; animation-delay: 0s; }
+.firefly:nth-child(2) { right: 20%; top: 30%; animation-delay: 2s; }
+.firefly:nth-child(3) { left: 30%; top: 60%; animation-delay: 4s; }
+.firefly:nth-child(4) { right: 40%; top: 50%; animation-delay: 1s; }
+
+/* Space Theme Decor */
+body.theme-space .space-only { opacity: 1; }
+
+.portal-window {
+  top: 30px;
+  left: calc(50% - 70px);
+  width: 140px;
+  height: 140px;
+  border: 8px solid #3d348b;
+  border-radius: 50%;
+  box-shadow: 0 0 25px rgba(144, 122, 214, 0.4), inset 0 0 20px rgba(0,0,0,0.8);
+  overflow: hidden;
+}
+.galaxy-spin {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #560bad 10%, #03071e 80%);
+  position: relative;
+  animation: spin 30s linear infinite;
+}
+.galaxy-spin::before {
+  content: '🌌';
+  font-size: 3rem;
+  position: absolute;
+  left: calc(50% - 24px);
+  top: calc(50% - 24px);
+  animation: pulse-slow 4s infinite ease-in-out;
+}
+.server-rack {
+  bottom: 0;
+  left: 30px;
+  width: 65px;
+  height: 110px;
+  background: #1d1e2c;
+  border: 3px solid #3d348b;
+  border-radius: 8px;
+  padding: 10px 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.server-leds {
+  width: 100%;
+  height: 8px;
+  background: #333;
+  position: relative;
+  border-radius: 4px;
+}
+.server-leds::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #00f5d4;
+  box-shadow: 0 0 5px #00f5d4;
+  animation: blink 0.5s infinite alternate;
+}
+.server-leds::after {
+  content: '';
+  position: absolute;
+  right: 5px;
+  top: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ff0054;
+  box-shadow: 0 0 5px #ff0054;
+  animation: blink 0.8s infinite alternate-reverse;
+}
+.floating-star {
+  width: 40px;
+  height: 40px;
+  right: 50px;
+  top: 60px;
+}
+.floating-star::before {
+  content: '🪐';
+  font-size: 2.2rem;
+  position: absolute;
+  animation: float-vertical 4s infinite ease-in-out alternate;
+}
+
+/* Candy Theme Decor */
+body.theme-candy .candy-only { opacity: 1; }
+
+.lollipop-left {
+  bottom: 0;
+  left: 30px;
+  width: 40px;
+  height: 90px;
+}
+.lollipop-left::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 17px;
+  width: 6px;
+  height: 50px;
+  background: #fff;
+  border-radius: 3px;
+}
+.lollipop-left::after {
+  content: '🍭';
+  font-size: 2.5rem;
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: float-vertical 3s infinite ease-in-out alternate;
+}
+.lollipop-right {
+  bottom: 0;
+  right: 30px;
+  width: 40px;
+  height: 100px;
+}
+.lollipop-right::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 17px;
+  width: 6px;
+  height: 60px;
+  background: #fff;
+  border-radius: 3px;
+}
+.lollipop-right::after {
+  content: '🍬';
+  font-size: 2.2rem;
+  position: absolute;
+  top: 0;
+  left: 2px;
+  animation: float-vertical 3.5s infinite ease-in-out alternate-reverse;
+}
+.marshmallow-cloud {
+  top: 40px;
+  left: 60px;
+  width: 80px;
+  height: 40px;
+}
+.marshmallow-cloud::before {
+  content: '☁️';
+  font-size: 3rem;
+  color: #ffc6ff;
+  position: absolute;
+  animation: sway 6s infinite ease-in-out alternate;
+}
+
+/* ==========================================================================
+   Interaction Items Layer (Food / Toys appearing)
+   ========================================================================== */
+.interaction-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.item-spawn {
+  position: absolute;
+  font-size: 2.5rem;
+  transform: translate(-50%, -50%);
+  animation: float-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+}
+
+.item-food-eating {
+  animation: munch-away 0.6s ease-in-out forwards;
+}
+
+/* ==========================================================================
+   Pet Stage and SVG States
+   ========================================================================== */
+.pet-stage {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pet-svg {
+  width: 100%;
+  height: 100%;
+  display: none;
+  transform-origin: bottom center;
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.15));
+}
+
+.pet-svg.active {
+  display: block;
+}
+
+/* Default Idle animation */
+.pet-svg.idle {
+  animation: pet-idle 2.5s infinite ease-in-out alternate;
+}
+
+.pet-svg.jumping {
+  animation: pet-jump 0.8s infinite ease-in-out;
+}
+
+.pet-svg.eating {
+  animation: pet-eating 0.15s infinite ease-in-out alternate;
+}
+
+.pet-svg.sleeping {
+  animation: pet-sleep 4s infinite ease-in-out alternate;
+}
+
+/* Utility to toggle SVG eye/mouth states */
+.hidden {
+  display: none !important;
+}
+
+/* Specific SVG animations details */
+.cat-tail {
+  transform-origin: 140px 160px;
+  animation: tail-wag 2s infinite ease-in-out alternate;
+}
+body.sleeping-mode .cat-tail {
+  animation: tail-wag 5s infinite ease-in-out alternate;
+}
+
+.dog-tail {
+  transform-origin: 135px 150px;
+  animation: tail-wag-fast 0.6s infinite ease-in-out alternate;
+}
+.pet-svg.sleeping .dog-tail {
+  animation: tail-wag 4s infinite ease-in-out alternate;
+}
+
+.rabbit-ears {
+  transform-origin: 100px 70px;
+}
+.rabbit-ear-l-group {
+  transform-origin: 80px 50px;
+  animation: ear-twitch 3s infinite ease-in-out alternate;
+}
+.rabbit-ear-r-group {
+  transform-origin: 120px 50px;
+  animation: ear-twitch-r 3.5s infinite ease-in-out alternate;
+}
+
+/* Sleep zZZ text animation */
+.sleep-particles {
+  position: absolute;
+  top: -20px;
+  right: 10px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.sleep-particles span {
+  position: absolute;
+  color: #8ecae6;
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 1.5rem;
+  opacity: 0;
+  transform: translateY(10px) scale(0.5);
+  animation: float-z 3s infinite linear;
+}
+
+.sleep-particles span:nth-child(1) { animation-delay: 0s; }
+.sleep-particles span:nth-child(2) { animation-delay: 0.8s; font-size: 1.1rem; }
+.sleep-particles span:nth-child(3) { animation-delay: 1.6s; font-size: 1.4rem; }
+.sleep-particles span:nth-child(4) { animation-delay: 2.4s; font-size: 0.9rem; }
+
+/* Emotion speech bubble */
+.pet-bubble {
+  position: absolute;
+  top: -30px;
+  background: white;
+  border-radius: 50%;
+  padding: 8px;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  width: 45px;
+  height: 45px;
+  animation: bounce-bubble 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.pet-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  background: white;
+  transform: rotate(45deg);
+}
+
+/* ==========================================================================
+   Control Panels & Buttons
+   ========================================================================== */
+.controls-card {
+  margin-top: auto;
+  padding: 15px;
+}
+
+.action-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+@media (max-width: 600px) {
+  .action-buttons {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.action-btn {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: 18px 10px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: var(--transition-bounce);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.action-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.action-btn:active {
+  transform: translateY(-1px);
+}
+
+.action-icon {
+  font-size: 2rem;
+  transition: transform 0.3s ease;
+}
+
+.action-btn:hover .action-icon {
+  transform: scale(1.15) rotate(5deg);
+}
+
+/* Buttons Theme Colors */
+.action-feed {
+  background: linear-gradient(135deg, rgba(231, 111, 81, 0.15), rgba(231, 111, 81, 0.3));
+}
+.action-feed:hover {
+  background: linear-gradient(135deg, rgba(231, 111, 81, 0.3), rgba(231, 111, 81, 0.5));
+  box-shadow: 0 10px 20px rgba(231, 111, 81, 0.2);
+}
+
+.action-play {
+  background: linear-gradient(135deg, rgba(244, 162, 97, 0.15), rgba(244, 162, 97, 0.3));
+}
+.action-play:hover {
+  background: linear-gradient(135deg, rgba(244, 162, 97, 0.3), rgba(244, 162, 97, 0.5));
+  box-shadow: 0 10px 20px rgba(244, 162, 97, 0.2);
+}
+
+.action-sleep {
+  background: linear-gradient(135deg, rgba(42, 157, 143, 0.15), rgba(42, 157, 143, 0.3));
+}
+.action-sleep:hover {
+  background: linear-gradient(135deg, rgba(42, 157, 143, 0.3), rgba(42, 157, 143, 0.5));
+  box-shadow: 0 10px 20px rgba(42, 157, 143, 0.2);
+}
+
+.action-pet {
+  background: linear-gradient(135deg, rgba(255, 133, 161, 0.15), rgba(255, 133, 161, 0.3));
+}
+.action-pet:hover {
+  background: linear-gradient(135deg, rgba(255, 133, 161, 0.3), rgba(255, 133, 161, 0.5));
+  box-shadow: 0 10px 20px rgba(255, 133, 161, 0.2);
+}
+
+/* Game footer tips */
+.game-footer {
+  text-align: center;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   CSS Animations Keyframes
+   ========================================================================== */
+
+/* Pet idle breathing */
+@keyframes pet-idle {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    transform: scale(1.02, 0.98) translateY(3px);
+  }
+}
+
+/* Pet jumping (playing/happy) */
+@keyframes pet-jump {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+  }
+  30% {
+    transform: scale(0.95, 1.05) translateY(-25px) rotate(-3deg);
+  }
+  50% {
+    transform: scale(1.05, 0.95) translateY(0) rotate(3deg);
+  }
+  70% {
+    transform: scale(0.98, 1.02) translateY(-8px);
+  }
+}
+
+/* Pet eating shaking */
+@keyframes pet-eating {
+  0% {
+    transform: scale(1.02, 0.98) translate(-4px, 1px) rotate(-2deg);
+  }
+  100% {
+    transform: scale(0.98, 1.02) translate(4px, -1px) rotate(2deg);
+  }
+}
+
+/* Pet sleeping breathing */
+@keyframes pet-sleep {
+  0% {
+    transform: scale(0.98, 0.95) translateY(5px) rotate(-2deg);
+  }
+  100% {
+    transform: scale(1, 0.98) translateY(6px) rotate(-1deg);
+  }
+}
+
+/* Tail wagging */
+@keyframes tail-wag {
+  0% { transform: rotate(-10deg); }
+  100% { transform: rotate(15deg); }
+}
+
+@keyframes tail-wag-fast {
+  0% { transform: rotate(-25deg); }
+  100% { transform: rotate(30deg); }
+}
+
+/* Rabbit ears twitch */
+@keyframes ear-twitch {
+  0%, 90%, 100% { transform: rotate(0deg); }
+  93%, 97% { transform: rotate(-5deg); }
+  95% { transform: rotate(3deg); }
+}
+
+@keyframes ear-twitch-r {
+  0%, 88%, 100% { transform: rotate(0deg); }
+  91%, 95% { transform: rotate(6deg); }
+  93% { transform: rotate(-3deg); }
+}
+
+/* ZZZ float up */
+@keyframes float-z {
+  0% {
+    opacity: 0;
+    transform: translateY(15px) scale(0.4) rotate(-10deg);
+  }
+  30% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50px) translateX(25px) scale(1) rotate(15deg);
+  }
+}
+
+/* Item spawn animation */
+@keyframes float-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) translateY(-30px);
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.1) translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) translateY(0);
+  }
+}
+
+/* Eating/chewing away item */
+@keyframes munch-away {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(0.6) rotate(15deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0) rotate(-15deg);
+    opacity: 0;
+  }
+}
+
+/* Speech bubble pop */
+@keyframes bounce-bubble {
+  0% {
+    transform: scale(0) translateY(10px);
+    opacity: 0;
+  }
+  80% {
+    transform: scale(1.1) translateY(-2px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Fireplace flame flicker */
+@keyframes flicker {
+  0% {
+    transform: scale(1, 0.9) skewX(-2deg);
+  }
+  100% {
+    transform: scale(0.9, 1.1) skewX(2deg);
+    filter: brightness(1.2);
+  }
+}
+
+/* General slow pulse */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* Sway animation for plants/decor */
+@keyframes sway {
+  0% { transform: rotate(-4deg); }
+  100% { transform: rotate(4deg); }
+}
+
+/* Server LED blinking */
+@keyframes blink {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* General spin */
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+/* Vertically float item */
+@keyframes float-vertical {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-8px); }
+}
+
+/* Fireflies chaotic float */
+@keyframes float-around {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(15px, -15px) scale(0.8);
+  }
+  50% {
+    transform: translate(5px, -30px) scale(1.1);
+  }
+  75% {
+    transform: translate(-15px, -15px) scale(0.9);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
